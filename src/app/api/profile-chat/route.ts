@@ -1,8 +1,7 @@
 import OpenAI from 'openai';
 import { answerFromProfile, profileContext } from '@/data/profile-guide';
-import type { ChatMessage } from '@/lib/types';
 
-type ProfileMessage = Pick<ChatMessage, 'content'> & { role: 'user' | 'assistant' };
+type ProfileMessage = { role: 'user' | 'assistant'; content: string };
 
 function isProfileMessage(value: unknown): value is ProfileMessage {
   if (!value || typeof value !== 'object' || !('role' in value) || !('content' in value)) return false;
