@@ -1,13 +1,39 @@
 import Link from 'next/link';
 import PortfolioHeader from '@/components/PortfolioHeader';
-import { contactEmail, education, selectedWork, workExperience } from '@/data/portfolio';
+import { aiWork, contactEmail, education, selectedWork, workExperience, type Project } from '@/data/portfolio';
 import { starterQuestions } from '@/data/profile-guide';
 
 const engineering = [
   { title: 'Interface architecture', text: 'React, TypeScript and Next.js for component architecture, accessible interfaces and performance.' },
   { title: 'Systems integration', text: 'REST APIs, Magento and POS integrations for workflows that cross the storefront and back office.' },
   { title: 'Reliable delivery', text: 'Azure DevOps, CI/CD and cloud hosting to make releases easier to validate and maintain.' },
+  { title: 'Applied AI', text: 'Hosted and local models, embeddings and agent workflows for document analysis, content and media automation.' },
 ];
+
+function ProjectRow({ project }: { project: Project }) {
+  const { title, context, summary, insight, stack, link } = project;
+  return (
+    <article className='pf-work-item'>
+      <div>
+        <p className='pf-label'>{context}</p>
+        <h3>{title}</h3>
+      </div>
+      <div className='pf-work-body'>
+        <p>{summary}</p>
+        <details>
+          <summary>Engineering notes</summary>
+          <p>{insight}</p>
+        </details>
+        {link && (link.href.startsWith('http')
+          ? <a className='pf-text-link' href={link.href} target='_blank' rel='noopener noreferrer'>{link.label} <span aria-hidden='true'>↗</span></a>
+          : <Link className='pf-text-link' href={link.href}>{link.label} <span aria-hidden='true'>→</span></Link>)}
+      </div>
+      <ul className='pf-stack' aria-label='Technologies'>
+        {stack.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </article>
+  );
+}
 
 export default function Home() {
   return (
@@ -20,7 +46,8 @@ export default function Home() {
             <h1 id='hero-title'>Heejun Seo</h1>
             <p className='pf-intro'>
               Senior frontend developer with 15+ years across React, TypeScript and eCommerce. I build accessible web
-              applications and connect them to the systems teams rely on.
+              applications, and AI tools that put models and agents to work: document analysis, content pipelines and
+              generated media.
             </p>
             <div className='pf-actions'>
               <a className='pf-button pf-button-solid' href='#work'>See selected work <span aria-hidden='true'>↓</span></a>
@@ -51,25 +78,15 @@ export default function Home() {
             <h2 id='work-title'>Selected work</h2>
             <p>What I built and the engineering behind it.</p>
           </div>
-          {selectedWork.map((work) => (
-            <article key={work.title} className='pf-work-item'>
-              <div>
-                <p className='pf-label'>{work.context}</p>
-                <h3>{work.title}</h3>
-              </div>
-              <div className='pf-work-body'>
-                <p>{work.summary}</p>
-                <details>
-                  <summary>Engineering notes</summary>
-                  <p>{work.insight}</p>
-                </details>
-                {work.link && <Link className='pf-text-link' href={work.link}>Try the agent <span aria-hidden='true'>→</span></Link>}
-              </div>
-              <ul className='pf-stack' aria-label='Technologies'>
-                {work.stack.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </article>
-          ))}
+          {selectedWork.map((project) => <ProjectRow key={project.title} project={project} />)}
+        </section>
+
+        <section id='ai' className='pf-section' aria-labelledby='ai-title'>
+          <div className='pf-section-head'>
+            <h2 id='ai-title'>AI projects</h2>
+            <p>Agents, local models and automated pipelines I build and run.</p>
+          </div>
+          {aiWork.map((project) => <ProjectRow key={project.title} project={project} />)}
         </section>
 
         <section id='skills' className='pf-section' aria-labelledby='skills-title'>

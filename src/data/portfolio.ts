@@ -25,6 +25,13 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       'AI Integration',
       'OpenAI API',
+      'Ollama (local models)',
+      'Agentic workflows',
+      'Claude Code',
+      'Vector embeddings',
+      'ComfyUI',
+      'Text-to-speech',
+      'Remotion',
       'LangChain',
       'Prompt Engineering',
       'AI-powered Features',
@@ -148,7 +155,16 @@ export const education: Education[] = [
 
 export const contactEmail = 'seoheejun@gmail.com';
 
-export const selectedWork = [
+export interface Project {
+  title: string;
+  context: string;
+  summary: string;
+  insight: string;
+  stack: string[];
+  link?: { href: string; label: string };
+}
+
+export const selectedWork: Project[] = [
   {
     title: 'Modernising a legacy frontend',
     context: 'LMI Group · Frontend architecture',
@@ -163,12 +179,37 @@ export const selectedWork = [
     insight: 'At catalogue scale, stock and pricing are operational concerns as much as interface concerns. Integrating the point of sale helps connect order and dispatch processes to the storefront.',
     stack: ['Magento', 'POS integration', 'AWS'],
   },
+];
+
+export const aiWork: Project[] = [
   {
     title: 'A portfolio you can query',
     context: 'Profile Agent · This site',
     summary: 'A conversational way to explore the same experience and work described on this site.',
     insight: 'The browser calls a Next.js route that keeps the model credential on the server. The model receives portfolio facts, and a built-in guide covers common questions when a model is unavailable.',
     stack: ['Next.js', 'TypeScript', 'OpenAI API'],
-    link: '/profile',
+    link: { href: '/profile', label: 'Try the agent' },
+  },
+  {
+    title: 'Document analysis with local models',
+    context: 'Open source · Document AI',
+    summary: 'A Next.js app that reads insurance policy PDFs with a local Ollama model, matches their content to predefined features using vector embeddings, and streams progress as it works.',
+    insight: 'Running the model locally keeps policy documents on the machine. A companion tool builds a training set from real PDFs and prompt-tunes an Ollama model to return data in a fixed section template.',
+    stack: ['Next.js', 'Ollama', 'Embeddings'],
+    link: { href: 'https://github.com/extasy44/document-analyser', label: 'View on GitHub' },
+  },
+  {
+    title: 'Agentic editorial pipelines',
+    context: 'Independent projects · Content automation',
+    summary: 'Agent-driven pipelines that take articles from topic research to drafting, SEO review and publishing on WordPress through its REST API, running across several content sites.',
+    insight: 'Each stage is a separate command with its own brief, so any step can be reviewed or rerun. Drafts check links against live sitemaps and reach WordPress as drafts, not live posts.',
+    stack: ['Claude Code', 'Python', 'WordPress REST API'],
+  },
+  {
+    title: 'Automated short-form video',
+    context: 'Independent projects · Generative media',
+    summary: 'Pipelines that turn a topic into a finished short video: trend discovery, a script from a local model, text-to-speech voiceover and a Remotion render.',
+    insight: 'Each step is a standalone module, so scripts, voices or clips can be swapped or rerun on their own. Related workflows use ComfyUI for generated scenes, talking heads and lip-sync.',
+    stack: ['Python', 'Ollama', 'Remotion', 'ComfyUI'],
   },
 ];

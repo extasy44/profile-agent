@@ -87,7 +87,7 @@
 .pf-stack { display: flex; flex-wrap: wrap; align-content: start; gap: .35rem; }
 .pf-stack li { padding: .2rem .45rem; background: var(--pf-tint); color: var(--pf-accent); font: 500 .75rem/1.5 var(--pf-mono); }
 
-.pf-practice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.pf-practice { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2.5rem; }
 .pf-practice > div { padding-top: 1rem; border-top: 1px solid var(--pf-line); }
 .pf-practice dt { margin-bottom: .4rem; font-weight: 650; }
 

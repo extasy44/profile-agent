@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: '%s | Heejun Seo',
   },
   description:
-    'Heejun Seo’s senior frontend portfolio, covering React architecture, commerce integrations, and a profile agent grounded in his work.',
+    'Heejun Seo’s senior frontend portfolio, covering React architecture, commerce integrations, AI projects, and a profile agent grounded in his work.',
   keywords: ['frontend developer', 'react developer', 'typescript', 'next.js', 'web developer', 'javascript', 'UI/UX', 'accessibility'],
   authors: [{ name: 'Heejun Seo', url: 'https://heejunseo.dev' }],
   creator: 'Heejun Seo',
