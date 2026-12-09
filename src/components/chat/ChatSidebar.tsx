@@ -28,26 +28,25 @@ export default function ChatSidebar({ onSelectChat }: { onSelectChat: (chat: Cha
   const [editingTitle, setEditingTitle] = useState('');
 
   useEffect(() => {
-    loadChatHistory();
+    const loadChatHistory = async () => {
+      try {
+        // Simulate API call delay
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        setChats(
+          mockChatHistory.map((chat, index) => ({
+            id: `history-${index}`,
+            title: chat.title,
+            lastMessage: chat.lastMessage,
+          }))
+        );
+      } catch (error) {
+        console.error('Failed to load chat history:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    void loadChatHistory();
   }, []);
-
-  const loadChatHistory = async () => {
-    try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      setChats(
-        mockChatHistory.map((chat, index) => ({
-          id: `history-${index}`,
-          title: chat.title,
-          lastMessage: chat.lastMessage,
-        }))
-      );
-    } catch (error) {
-      console.error('Failed to load chat history:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleNewChat = () => {
     const newChat: Chat = {
