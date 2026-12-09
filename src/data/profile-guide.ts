@@ -1,9 +1,9 @@
 import { aiExpertise, aiWork, type Project, contactEmail, education, selectedWork, skillCategories, workExperience } from './portfolio';
 
 export const starterQuestions = [
-  'How did Heejun modernise a legacy frontend?',
+  'How does Heejun design cloud and AI systems?',
   'What did Heejun build for eCommerce?',
-  'What AI projects has Heejun built?',
+  'What is Heejun building with AI right now?',
   'How does this profile agent work?',
 ];
 
@@ -28,15 +28,16 @@ export function answerFromProfile(question: string): string {
     return education.map(({ degree, institution, period }) => `- **${degree}** · ${institution} (${period})`).join('\n');
   }
 
-  const [legacy, commerce] = selectedWork;
-  const [agent, documents, editorial, video] = aiWork;
+  const [legacy, dotping, commerce] = selectedWork;
+  const [editorial, video, documents, agent] = aiWork;
 
   if (/\bai\b.*(project|work|built|build)|(project|work|built|build).*\bai\b|machine learning|\bllm|generative/i.test(question) && !/this (site|portfolio)|profile agent/i.test(question)) {
     return `Heejun’s AI work includes:\n\n${aiWork.map(({ title, summary }) => `- **${title}**: ${summary}`).join('\n')}`;
   }
 
   const topics: [RegExp, Project][] = [
-    [/legacy|modernis|moderniz|lmi|azure|refactor|component|accessib|ci\/cd/i, legacy],
+    [/platform|legacy|modernis|moderniz|lmi|azure|refactor|component|accessib|ci\/cd/i, legacy],
+    [/dotping|studio|design notes|design system/i, dotping],
     [/commerce|catalog|magento|inventory|pricing|point.of.sale|\bpos\b|parts land|\bcpl\b/i, commerce],
     [/agent|assistant|openai|chat|this (site|portfolio)/i, agent],
     [/document|pdf|insurance|polic(y|ies)|embedding|ollama|extract/i, documents],
@@ -49,8 +50,8 @@ export function answerFromProfile(question: string): string {
     return work.map(({ title, summary, insight }) => `**${title}**\n\n${summary}\n\n${insight}`).join('\n\n');
   }
 
-  if (/architect|infrastructure|infra\b|deploy|cloud|devops|system design/i.test(question)) {
-    return 'Heejun works as a solutions architect as well as an engineer:\n\n- **Solution architecture**: turning business requirements into system designs, covering service boundaries, data flow and integrations.\n- **Infrastructure architecture**: Azure and AWS environments, networking and hosting sized to the workload and its cost.\n- **Deployment design**: CI/CD pipelines, environments and release strategies, built on his Azure DevOps work at LMI Group.';
+  if (/architect|infrastructure|infra\b|deploy|cloud|aws|gcp|devops|system design|design .*systems/i.test(question)) {
+    return 'Heejun works as a solutions architect as well as an engineer:\n\n- **Solution architecture**: turning business requirements into system designs, covering service boundaries, data flow and integrations.\n- **Multi-cloud infrastructure**: AWS, Azure and GCP, covering networking, containers, serverless and managed data, designed for the workload and where it goes next.\n- **Deployment design**: infrastructure as code, CI/CD and release strategies, from Azure DevOps at LMI Group to GitHub Actions.\n- **Applied AI**: agents, RAG and local or hosted models designed into the same architecture.';
   }
 
   if (/experience|background|career|roles|where.*work/i.test(question)) {

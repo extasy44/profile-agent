@@ -10,7 +10,7 @@ export default function PortfolioHeader({ active = 'work' }: { active?: 'work' |
         </Link>
         <nav aria-label='Main navigation'>
           <Link href='/#ai'>AI</Link>
-          <Link href='/#work'>Work</Link>
+          <Link href='/#approach'>Approach</Link>
           <Link href='/#experience'>Experience</Link>
           <Link className='pf-agent-link' href='/profile' aria-current={active === 'agent' ? 'page' : undefined}>
             Ask profile <span aria-hidden='true'>↗</span>

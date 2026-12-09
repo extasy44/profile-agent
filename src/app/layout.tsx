@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: '%s | Heejun Seo',
   },
   description:
-    'Heejun Seo’s portfolio: solution, infrastructure and deployment architecture, frontend engineering, AI expertise and a profile agent grounded in his work.',
+    'Heejun Seo builds AI agents, multi-cloud platforms on AWS, Azure and GCP, and modern web products, from whiteboard to production.',
   keywords: ['frontend developer', 'react developer', 'typescript', 'next.js', 'web developer', 'javascript', 'UI/UX', 'accessibility'],
   authors: [{ name: 'Heejun Seo', url: 'https://heejunseo.dev' }],
   creator: 'Heejun Seo',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://heejunseo.dev',
     title: 'Heejun Seo - Engineer & Solutions Architect',
-    description: 'Engineer and solutions architect across frontend, cloud infrastructure, deployment design and AI.',
+    description: 'Engineer and solutions architect building AI agents, multi-cloud platforms on AWS, Azure and GCP, and modern web products.',
     siteName: 'Heejun Seo Portfolio',
   },
   twitter: {
