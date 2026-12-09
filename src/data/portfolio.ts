@@ -133,6 +133,13 @@ export const workExperience: WorkExperience[] = [
       'Managed Magento-based platforms with 30,000+ products, built tools for inventory and pricing, and created custom POS integrations.',
     highlights: ['Magento', 'eCommerce', 'Data Analytics', 'Automation'],
   },
+  {
+    company: 'Dotping Design',
+    role: 'Web Developer',
+    period: '2010 - 2012',
+    description: 'Built responsive websites for small businesses and integrated eCommerce tools with third-party APIs.',
+    highlights: ['Responsive websites', 'eCommerce', 'API integration'],
+  },
 ];
 
 export interface Education {
@@ -153,12 +160,39 @@ export const education: Education[] = [
     institution: 'Swinburne University of Technology',
     degree: 'Bachelor of Information and Communication Technology',
     period: '2011-2013',
-    description: 'Comprehensive study of ICT systems, software development, and network technologies.',
+    description: 'Studied ICT systems and software development, with a major in Network Security and Design.',
   },
   {
     institution: 'Holmesglen Institute',
     degree: 'Diploma of IT (Software Development)',
     period: '2009-2011',
     description: 'Foundation in software development, programming languages, and system design.',
+  },
+];
+
+export const contactEmail = 'seoheejun@gmail.com';
+
+export const selectedWork = [
+  {
+    title: 'Modernising a legacy frontend',
+    context: 'LMI Group · Frontend architecture',
+    summary: 'Refactored legacy interfaces into reusable React components, built accessible UI, and introduced Azure DevOps pipelines.',
+    insight: 'A component boundary gives teams a place to change UI behaviour and test it independently. A CI/CD pipeline makes those changes easier to validate and release consistently.',
+    stack: ['React', 'Redux', 'Azure DevOps'],
+  },
+  {
+    title: 'Commerce at catalogue scale',
+    context: 'Computers and Parts Land · eCommerce',
+    summary: 'Managed a Magento catalogue of 30,000+ products and built tools for inventory, pricing and point-of-sale integration.',
+    insight: 'At catalogue scale, stock and pricing are operational concerns as much as interface concerns. Integrating the point of sale helps connect order and dispatch processes to the storefront.',
+    stack: ['Magento', 'POS integration', 'AWS'],
+  },
+  {
+    title: 'A portfolio you can query',
+    context: 'Profile Agent · This site',
+    summary: 'A conversational way to explore the same experience and work described on this site.',
+    insight: 'The browser calls a Next.js route that keeps the model credential on the server. The model receives portfolio facts, and a built-in guide covers common questions when a model is unavailable.',
+    stack: ['Next.js', 'TypeScript', 'OpenAI API'],
+    link: '/profile',
   },
 ];

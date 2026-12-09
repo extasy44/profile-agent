@@ -1,0 +1,47 @@
+import { contactEmail, education, selectedWork, skillCategories, workExperience } from './portfolio';
+
+export const starterQuestions = [
+  'How did Heejun modernise a legacy frontend?',
+  'What did he build for eCommerce?',
+  'How does this profile agent work?',
+];
+
+export const profileContext = {
+  name: 'Heejun Seo',
+  role: 'Senior Frontend Developer',
+  contactEmail,
+  selectedWork,
+  workExperience,
+  education,
+  skills: skillCategories,
+};
+
+export function answerFromProfile(question: string): string {
+  if (/contact|e-?mail|get in touch/i.test(question)) {
+    return `Heejun can be reached at ${contactEmail}.`;
+  }
+
+  if (/education|university|degree|stud(y|ied)|monash|swinburne|holmesglen/i.test(question)) {
+    return education.map(({ degree, institution, period }) => `${degree} · ${institution} (${period})`).join('\n\n');
+  }
+
+  const work = [
+    /legacy|modernis|moderniz|lmi|azure|refactor|component|accessib|ci\/cd/i,
+    /commerce|catalog|magento|inventory|pricing|point.of.sale|\bpos\b|parts land|\bcpl\b/i,
+    /agent|assistant|openai|chat|this (site|portfolio)|\bai\b/i,
+  ].flatMap((pattern, index) => pattern.test(question) ? [selectedWork[index]] : []);
+
+  if (work.length) {
+    return work.map(({ title, summary, insight }) => `${title}\n${summary}\n\n${insight}`).join('\n\n');
+  }
+
+  if (/experience|background|career|roles|where.*work/i.test(question)) {
+    return workExperience.map(({ role, company, period }) => `${role} · ${company} (${period})`).join('\n\n');
+  }
+
+  if (/stack|skills|technolog|typescript|react|next\.js|frontend/i.test(question)) {
+    return 'Heejun’s frontend work uses React, TypeScript and Next.js. His experience also includes Redux, REST APIs, Azure DevOps and Magento.';
+  }
+
+  return 'The built-in guide can answer questions about Heejun’s frontend modernisation work, eCommerce projects, technical skills, experience or education. Try one of those topics.';
+}

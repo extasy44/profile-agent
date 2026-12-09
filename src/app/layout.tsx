@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import './portfolio.css';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Heejun Seo',
   },
   description:
-    'Senior Frontend Developer specializing in React, TypeScript, Next.js, and modern web technologies. Building exceptional digital experiences with a focus on accessibility and performance.',
+    'Heejun Seo’s senior frontend portfolio, covering React architecture, commerce integrations, and a profile agent grounded in his work.',
   keywords: ['frontend developer', 'react developer', 'typescript', 'next.js', 'web developer', 'javascript', 'UI/UX', 'accessibility'],
   authors: [{ name: 'Heejun Seo', url: 'https://heejunseo.dev' }],
   creator: 'Heejun Seo',
@@ -50,9 +51,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
 };
 
 export default function RootLayout({
@@ -64,9 +62,8 @@ export default function RootLayout({
     <html lang='en' suppressHydrationWarning>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
-        <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
-        <meta name='theme-color' content='#3b82f6' />
+        <meta name='theme-color' content='#202d26' />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange={false}>
