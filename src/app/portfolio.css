@@ -81,13 +81,14 @@
 .pf-work-body > p, .pf-work-body details p, .pf-practice dd, .pf-role > p:last-child, .pf-education span { color: var(--pf-muted); line-height: 1.6; text-wrap: pretty; }
 .pf-work-body details { margin-top: .9rem; }
 .pf-work-body details p { margin-top: .5rem; }
-.pf-work-body .pf-text-link { display: inline-block; margin-top: .9rem; }
 .pf-work-item summary, .pf-education summary { width: fit-content; color: var(--pf-accent); font-size: .9rem; font-weight: 600; }
 .pf-work-item summary:hover, .pf-education summary:hover { text-decoration: underline; text-underline-offset: .28em; }
 .pf-stack { display: flex; flex-wrap: wrap; align-content: start; gap: .35rem; }
 .pf-stack li { padding: .2rem .45rem; background: var(--pf-tint); color: var(--pf-accent); font: 500 .75rem/1.5 var(--pf-mono); }
 
 .pf-practice { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2.5rem; }
+.pf-practice-wide { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.pf-ai-practice { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
 .pf-practice > div { padding-top: 1rem; border-top: 1px solid var(--pf-line); }
 .pf-practice dt { margin-bottom: .4rem; font-weight: 650; }
 

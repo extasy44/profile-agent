@@ -5,7 +5,7 @@ import PortfolioHeader from '@/components/PortfolioHeader';
 
 export const metadata: Metadata = {
   title: 'Profile agent',
-  description: 'Ask about Heejun Seo’s frontend architecture, commerce work and technical experience.',
+  description: 'Ask about Heejun Seo’s AI work, frontend architecture and technical experience.',
 };
 
 export default function ProfilePage() {

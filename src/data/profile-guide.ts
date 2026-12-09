@@ -1,4 +1,4 @@
-import { aiWork, type Project, contactEmail, education, selectedWork, skillCategories, workExperience } from './portfolio';
+import { aiExpertise, aiWork, type Project, contactEmail, education, selectedWork, skillCategories, workExperience } from './portfolio';
 
 export const starterQuestions = [
   'How did Heejun modernise a legacy frontend?',
@@ -9,9 +9,10 @@ export const starterQuestions = [
 
 export const profileContext = {
   name: 'Heejun Seo',
-  role: 'Senior Frontend Developer',
+  role: 'Engineer and solutions architect across frontend, cloud infrastructure, deployment and AI (Senior Frontend Developer at LMI Group)',
   contactEmail,
   selectedWork,
+  aiExpertise,
   aiWork,
   workExperience,
   education,
@@ -48,6 +49,10 @@ export function answerFromProfile(question: string): string {
     return work.map(({ title, summary, insight }) => `**${title}**\n\n${summary}\n\n${insight}`).join('\n\n');
   }
 
+  if (/architect|infrastructure|infra\b|deploy|cloud|devops|system design/i.test(question)) {
+    return 'Heejun works as a solutions architect as well as an engineer:\n\n- **Solution architecture**: turning business requirements into system designs, covering service boundaries, data flow and integrations.\n- **Infrastructure architecture**: Azure and AWS environments, networking and hosting sized to the workload and its cost.\n- **Deployment design**: CI/CD pipelines, environments and release strategies, built on his Azure DevOps work at LMI Group.';
+  }
+
   if (/experience|background|career|roles|where.*work/i.test(question)) {
     return workExperience.map(({ role, company, period }) => `- **${role}** · ${company} (${period})`).join('\n');
   }
@@ -56,5 +61,5 @@ export function answerFromProfile(question: string): string {
     return 'Heejun’s frontend work uses React, TypeScript and Next.js. His experience also includes Redux, REST APIs, Azure DevOps and Magento, and AI tooling with OpenAI, local Ollama models, ComfyUI and Remotion.';
   }
 
-  return 'The built-in guide can answer questions about Heejun’s frontend modernisation work, eCommerce projects, AI projects, technical skills, experience or education. Try one of those topics.';
+  return 'The built-in guide can answer questions about Heejun’s architecture and deployment design, frontend modernisation work, eCommerce projects, AI projects, technical skills, experience or education. Try one of those topics.';
 }

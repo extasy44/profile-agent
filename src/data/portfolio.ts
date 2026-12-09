@@ -11,9 +11,7 @@ export const skillCategories: SkillCategory[] = [
       'TypeScript',
       'Next.js',
       'Redux',
-      'JavaScript ES6+',
-      'HTML5',
-      'CSS3',
+      'Tailwind CSS',
       'SCSS',
       'Ant Design',
       'Responsive Design',
@@ -23,7 +21,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'AI & Automation',
     skills: [
-      'AI Integration',
       'OpenAI API',
       'Ollama (local models)',
       'Agentic workflows',
@@ -33,11 +30,20 @@ export const skillCategories: SkillCategory[] = [
       'Text-to-speech',
       'Remotion',
       'LangChain',
-      'Prompt Engineering',
-      'AI-powered Features',
-      'Automation',
-      'Machine Learning',
-      'Data Analytics',
+      'Prompt engineering',
+      'Structured output',
+    ],
+  },
+  {
+    title: 'Architecture & Delivery',
+    skills: [
+      'Solution architecture',
+      'Infrastructure architecture',
+      'Cloud architecture (Azure, AWS)',
+      'Deployment and release design',
+      'CI/CD design',
+      'System integration design',
+      'Technical planning',
     ],
   },
   {
@@ -65,20 +71,6 @@ export const skillCategories: SkillCategory[] = [
       'Testing',
       'Jest',
       'Performance Optimization',
-      'Code Refactoring',
-      'Version Control',
-    ],
-  },
-  {
-    title: 'Learning & Interests',
-    skills: [
-      'AI Programming',
-      'Modern Web Technologies',
-      'Cloud Computing',
-      'Agile Methodologies',
-      'User Experience',
-      'Security',
-      'Scalability',
     ],
   },
 ];
@@ -98,7 +90,7 @@ export const workExperience: WorkExperience[] = [
     period: 'Nov 2023 - Present',
     description:
       'Leading frontend development using React and TypeScript, ensuring scalable and maintainable architecture. Collaborating with product teams to define new features and optimize performance.',
-    highlights: ['AI Integration', 'Next.js 14', 'TypeScript', 'Modern UI/UX'],
+    highlights: ['React', 'TypeScript', 'Next.js', 'AI integration'],
   },
   {
     company: 'LMI Group',
@@ -161,7 +153,6 @@ export interface Project {
   summary: string;
   insight: string;
   stack: string[];
-  link?: { href: string; label: string };
 }
 
 export const selectedWork: Project[] = [
@@ -181,6 +172,13 @@ export const selectedWork: Project[] = [
   },
 ];
 
+export const aiExpertise = [
+  { title: 'Agent workflows', text: 'Multi-step agents with clear briefs, tool use and review points, so each stage can be checked or rerun.' },
+  { title: 'Local and hosted models', text: 'Choosing between Ollama and hosted APIs for privacy, cost and quality, with prompts tuned to return structured output.' },
+  { title: 'Retrieval and document AI', text: 'Embeddings and retrieval for reading long documents and matching them to known structures.' },
+  { title: 'Generative media', text: 'Script, voice and video pipelines using text-to-speech, ComfyUI and Remotion.' },
+];
+
 export const aiWork: Project[] = [
   {
     title: 'A portfolio you can query',
@@ -188,7 +186,6 @@ export const aiWork: Project[] = [
     summary: 'A conversational way to explore the same experience and work described on this site.',
     insight: 'The browser calls a Next.js route that keeps the model credential on the server. The model receives portfolio facts, and a built-in guide covers common questions when a model is unavailable.',
     stack: ['Next.js', 'TypeScript', 'OpenAI API'],
-    link: { href: '/profile', label: 'Try the agent' },
   },
   {
     title: 'Document analysis with local models',
@@ -196,7 +193,6 @@ export const aiWork: Project[] = [
     summary: 'A Next.js app that reads insurance policy PDFs with a local Ollama model, matches their content to predefined features using vector embeddings, and streams progress as it works.',
     insight: 'Running the model locally keeps policy documents on the machine. A companion tool builds a training set from real PDFs and prompt-tunes an Ollama model to return data in a fixed section template.',
     stack: ['Next.js', 'Ollama', 'Embeddings'],
-    link: { href: 'https://github.com/extasy44/document-analyser', label: 'View on GitHub' },
   },
   {
     title: 'Agentic editorial pipelines',

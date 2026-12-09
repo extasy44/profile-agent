@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Heejun Seo - Senior Frontend Developer',
+    default: 'Heejun Seo - Engineer & Solutions Architect',
     template: '%s | Heejun Seo',
   },
   description:
-    'Heejun Seo’s senior frontend portfolio, covering React architecture, commerce integrations, AI projects, and a profile agent grounded in his work.',
+    'Heejun Seo’s portfolio: solution, infrastructure and deployment architecture, frontend engineering, AI expertise and a profile agent grounded in his work.',
   keywords: ['frontend developer', 'react developer', 'typescript', 'next.js', 'web developer', 'javascript', 'UI/UX', 'accessibility'],
   authors: [{ name: 'Heejun Seo', url: 'https://heejunseo.dev' }],
   creator: 'Heejun Seo',
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://heejunseo.dev',
-    title: 'Heejun Seo - Senior Frontend Developer',
-    description: 'Senior frontend developer working across React, TypeScript, Next.js and eCommerce systems.',
+    title: 'Heejun Seo - Engineer & Solutions Architect',
+    description: 'Engineer and solutions architect across frontend, cloud infrastructure, deployment design and AI.',
     siteName: 'Heejun Seo Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Heejun Seo - Senior Frontend Developer',
-    description: 'Senior frontend developer working across React, TypeScript, Next.js and eCommerce systems.',
+    title: 'Heejun Seo - Engineer & Solutions Architect',
+    description: 'Engineer and solutions architect across frontend, cloud infrastructure, deployment design and AI.',
   },
   robots: {
     index: true,
