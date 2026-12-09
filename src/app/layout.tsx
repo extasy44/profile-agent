@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import './portfolio.css';
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://heejunseo.dev',
     title: 'Heejun Seo - Senior Frontend Developer',
-    description: 'Senior Frontend Developer specializing in React, TypeScript, Next.js, and modern web technologies.',
+    description: 'Senior frontend developer working across React, TypeScript, Next.js and eCommerce systems.',
     siteName: 'Heejun Seo Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Heejun Seo - Senior Frontend Developer',
-    description: 'Senior Frontend Developer specializing in React, TypeScript, Next.js, and modern web technologies.',
+    description: 'Senior frontend developer working across React, TypeScript, Next.js and eCommerce systems.',
   },
   robots: {
     index: true,
@@ -52,18 +52,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f5f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#161a17' },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
-      <head>
-        <link rel='icon' href='/favicon.ico' sizes='any' />
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-        <meta name='theme-color' content='#202d26' />
-      </head>
+    <html lang='en' data-scroll-behavior='smooth' suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange={false}>
           {children}

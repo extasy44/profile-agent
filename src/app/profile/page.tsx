@@ -15,9 +15,9 @@ export default function ProfilePage() {
       <PortfolioHeader active='agent' />
       <main id='main' className='pf-wrap pf-agent-page' tabIndex={-1}>
         <div className='pf-agent-intro'>
-          <Link className='pf-text-link' href='/#work'>← Selected work</Link>
-          <h1>Ask my <em>profile.</em></h1>
-          <p>Explore my work, the systems behind it, and the technologies I use.</p>
+          <Link className='pf-text-link' href='/#work'><span aria-hidden='true'>←</span> Selected work</Link>
+          <h1>Ask about my work</h1>
+          <p>The agent answers from the projects, roles and skills on this site.</p>
         </div>
         <ProfileChat />
       </main>

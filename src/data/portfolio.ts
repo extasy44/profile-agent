@@ -76,30 +76,6 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
-export interface ProfessionalSkill {
-  title: string;
-  skills: string[];
-  color: string;
-}
-
-export const professionalSkills: ProfessionalSkill[] = [
-  {
-    title: 'AI & Innovation',
-    skills: ['AI Integration', 'Prompt Engineering', 'Machine Learning', 'Data Science', 'Automation'],
-    color: 'neon-purple',
-  },
-  {
-    title: 'Leadership & Growth',
-    skills: ['Technical Leadership', 'Mentoring', 'Agile Methodologies', 'Strategic Planning', 'Team Building'],
-    color: 'neon-blue',
-  },
-  {
-    title: 'Communication & Impact',
-    skills: ['Client Relations', 'Technical Writing', 'Presentation Skills', 'Cross-functional Collaboration', 'Problem Solving'],
-    color: 'neon-green',
-  },
-];
-
 export interface WorkExperience {
   company: string;
   role: string;

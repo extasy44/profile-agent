@@ -2,7 +2,7 @@ import { contactEmail, education, selectedWork, skillCategories, workExperience 
 
 export const starterQuestions = [
   'How did Heejun modernise a legacy frontend?',
-  'What did he build for eCommerce?',
+  'What did Heejun build for eCommerce?',
   'How does this profile agent work?',
 ];
 
@@ -18,11 +18,11 @@ export const profileContext = {
 
 export function answerFromProfile(question: string): string {
   if (/contact|e-?mail|get in touch/i.test(question)) {
-    return `Heejun can be reached at ${contactEmail}.`;
+    return `You can reach Heejun at [${contactEmail}](mailto:${contactEmail}).`;
   }
 
   if (/education|university|degree|stud(y|ied)|monash|swinburne|holmesglen/i.test(question)) {
-    return education.map(({ degree, institution, period }) => `${degree} · ${institution} (${period})`).join('\n\n');
+    return education.map(({ degree, institution, period }) => `- **${degree}** · ${institution} (${period})`).join('\n');
   }
 
   const work = [
@@ -32,11 +32,11 @@ export function answerFromProfile(question: string): string {
   ].flatMap((pattern, index) => pattern.test(question) ? [selectedWork[index]] : []);
 
   if (work.length) {
-    return work.map(({ title, summary, insight }) => `${title}\n${summary}\n\n${insight}`).join('\n\n');
+    return work.map(({ title, summary, insight }) => `**${title}**\n\n${summary}\n\n${insight}`).join('\n\n');
   }
 
   if (/experience|background|career|roles|where.*work/i.test(question)) {
-    return workExperience.map(({ role, company, period }) => `${role} · ${company} (${period})`).join('\n\n');
+    return workExperience.map(({ role, company, period }) => `- **${role}** · ${company} (${period})`).join('\n');
   }
 
   if (/stack|skills|technolog|typescript|react|next\.js|frontend/i.test(question)) {

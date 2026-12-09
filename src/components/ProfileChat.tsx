@@ -1,7 +1,27 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { starterQuestions } from '@/data/profile-guide';
+
+// Answers are rendered as limited Markdown (no raw HTML).
+const markdown: Components = {
+  a: ({ href, children }) => {
+    const external = href?.startsWith('http');
+    return <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>;
+  },
+};
+
+function Answer({ text }: { text: string }) {
+  return (
+    <div className='pf-answer'>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown} allowedElements={['p', 'strong', 'em', 'ul', 'ol', 'li', 'a', 'code', 'br']} unwrapDisallowed>
+        {text}
+      </ReactMarkdown>
+    </div>
+  );
+}
 
 type Message = { role: 'user' | 'assistant'; content: string; mode?: 'ai' | 'guide' };
 
@@ -15,6 +35,18 @@ export default function ProfileChat() {
   const request = useRef<AbortController | null>(null);
 
   useEffect(() => () => request.current?.abort(), []);
+
+  // Questions handed over from the home page arrive as ?q=…
+  useEffect(() => {
+    const question = new URLSearchParams(window.location.search).get('q');
+    if (!question) return;
+    const timer = window.setTimeout(() => {
+      window.history.replaceState(null, '', window.location.pathname);
+      void send(question);
+    });
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
@@ -74,7 +106,7 @@ export default function ProfileChat() {
   return (
     <section className='pf-chat' aria-label='Profile conversation'>
       <header className='pf-chat-header'>
-        <div><span className='pf-flow-dot' aria-hidden='true' /> Profile agent</div>
+        <p>Profile agent</p>
         {messages.length > 0 && (
           <button type='button' disabled={pending} onClick={() => { setMessages([]); setInput(''); setError(''); }}>New chat</button>
         )}
@@ -85,7 +117,7 @@ export default function ProfileChat() {
           <div className='pf-starters'>
             <p>Start with a question</p>
             {starterQuestions.map((question) => (
-              <button type='button' key={question} onClick={() => void send(question)}>{question}<span aria-hidden='true'>↗</span></button>
+              <button type='button' key={question} onClick={() => void send(question)}>{question}<span aria-hidden='true'>→</span></button>
             ))}
           </div>
         ) : (
@@ -93,12 +125,17 @@ export default function ProfileChat() {
             {messages.map(({ role, content, mode }, index) => (
               <div className={`pf-message pf-message-${role}`} key={index}>
                 <span>{role === 'user' ? 'You' : mode === 'guide' ? 'Profile guide' : 'Profile agent · AI'}</span>
-                <p>{content}</p>
+                {role === 'user' ? <p>{content}</p> : <Answer text={content} />}
               </div>
             ))}
           </div>
         )}
-        {draft && <p className='pf-stream' aria-hidden='true'>{draft}</p>}
+        {draft && (
+          <div className='pf-message pf-message-assistant' aria-hidden='true'>
+            <span>Profile agent · AI</span>
+            <Answer text={draft} />
+          </div>
+        )}
         <p role='status' className='pf-chat-status'>{pending ? (draft ? 'Writing answer…' : 'Loading answer…') : ''}</p>
       </div>
 
